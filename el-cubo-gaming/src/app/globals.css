@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cube-bg text-white antialiased;
+  background-image: theme('backgroundImage.grid-glow');
+  background-size: theme('backgroundSize.grid');
+}
+
+::selection {
+  @apply bg-cube-blue/40 text-white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-cube-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-cube-border;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-cube-blue/60;
+}
+
+/* Light mode override (toggled via <html class="light">) */
+html.light body {
+  @apply bg-slate-50 text-slate-900;
+}
+html.light .cube-panel {
+  @apply border-slate-200 bg-white text-slate-900;
+}
+
+@layer components {
+  .cube-panel {
+    @apply rounded-2xl border border-cube-border bg-cube-panel/80 backdrop-blur-sm;
+  }
+
+  .cube-glow-text {
+    @apply bg-gradient-to-r from-cube-blueLight via-cube-purple to-cube-pink bg-clip-text text-transparent;
+  }
+
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cube-blue/60 bg-cube-blue/10 px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-cube-blueLight shadow-neon transition-all duration-200 hover:scale-[1.03] hover:bg-cube-blue/20 active:scale-95;
+  }
+
+  .btn-neon-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cube-blue to-cube-purple px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-white shadow-neon transition-all duration-200 hover:scale-[1.03] hover:shadow-neon-purple active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cube-border px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-cube-blue/60 hover:text-white;
+  }
+
+  .input-cube {
+    @apply w-full rounded-lg border border-cube-border bg-cube-panel2 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none transition-colors focus:border-cube-blue focus:ring-1 focus:ring-cube-blue;
+  }
+
+  .badge-level {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wide;
+  }
+}
+
+.animate-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
