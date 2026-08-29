@@ -408,7 +408,7 @@ begin
       when xp + new.xp >= 2000 then 'gold'
       when xp + new.xp >= 500 then 'silver'
       else 'bronze'
-    end,
+    end::gamer_level,
     updated_at = now()
   where id = new.user_id;
   return new;
@@ -488,3 +488,11 @@ insert into products (name, description, category, price_cents, sort_order) valu
   ('Camiseta El Cubo Gaming', 'Merchandising oficial, varias tallas', 'merch', 1990, 4),
   ('Tarjeta regalo 20€', 'Válida para tiempo de juego o tienda', 'gift_card', 2000, 5),
   ('Pack Duo (2h Zona PRO + 2 bebidas)', 'Pack para jugar en pareja', 'pack', 1200, 6);
+
+insert into tournaments (title, game, description, format, max_participants, entry_fee_cents, prize_pool, starts_at, registration_deadline, status) values
+  ('Copa El Cubo · Valorant 5v5', 'valorant', 'Torneo por equipos, eliminación directa. ¡Trae a tu escuadra!', '5v5', 32, 500, '150€ + horas gratis', now() + interval '6 days', now() + interval '5 days', 'open'),
+  ('Fortnite Solo Showdown', 'fortnite', 'Battle royale individual, la mayor puntuación se lleva el premio.', 'Battle Royale', 50, 300, '100€', now() + interval '10 days', now() + interval '9 days', 'open'),
+  ('League of Legends · Clash Cubo', 'lol', 'Formato clásico 5v5 Summoner''s Rift.', '5v5', 40, 500, '150€', now() + interval '14 days', now() + interval '12 days', 'upcoming'),
+  ('EA Sports FC · 1v1', 'eafc', 'Torneo individual de eliminación directa a partido único.', '1v1', 24, 200, '80€', now() + interval '4 days', now() + interval '3 days', 'open'),
+  ('Call of Duty · Search & Destroy', 'cod', 'Modo competitivo por equipos de 4.', '4v4', 32, 400, '120€', now() + interval '18 days', now() + interval '16 days', 'upcoming'),
+  ('Counter Strike 2 · Ribera League', 'cs2', 'Liga por equipos con fase de grupos y playoffs.', '5v5', 40, 500, '200€', now() + interval '21 days', now() + interval '19 days', 'upcoming');

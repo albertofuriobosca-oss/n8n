@@ -61,3 +61,21 @@ export function combineDateAndTime(date: Date, time: string): Date {
   combined.setHours(hours ?? 0, minutes ?? 0, 0, 0);
   return combined;
 }
+
+/**
+ * Primer hueco reservable a partir de ahora: si queda algún slot libre hoy lo
+ * usa, si no salta al primer slot del día siguiente. Evita que el formulario
+ * arranque con una combinación fecha/hora ya pasada.
+ */
+export function getNextAvailableSlot(days: Date[], slots: string[]): { dayIndex: number; time: string } {
+  const now = new Date();
+  for (let dayIndex = 0; dayIndex < days.length; dayIndex++) {
+    const day = days[dayIndex]!;
+    for (const time of slots) {
+      if (combineDateAndTime(day, time).getTime() > now.getTime()) {
+        return { dayIndex, time };
+      }
+    }
+  }
+  return { dayIndex: 0, time: slots[0] ?? '11:00' };
+}

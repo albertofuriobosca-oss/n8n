@@ -6,7 +6,14 @@ import { CalendarDays, Clock, Gamepad2, Joystick, CarFront } from 'lucide-react'
 import toast from 'react-hot-toast';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/lib/auth/AuthProvider';
-import { BOOKING_DURATIONS, ZONE_LABELS, generateNextDays, generateTimeSlots, combineDateAndTime } from '@/lib/booking';
+import {
+  BOOKING_DURATIONS,
+  ZONE_LABELS,
+  generateNextDays,
+  generateTimeSlots,
+  combineDateAndTime,
+  getNextAvailableSlot,
+} from '@/lib/booking';
 import { formatEuro } from '@/lib/pricing';
 import { formatDate } from '@/lib/utils';
 import { SeatGrid } from './SeatGrid';
@@ -16,6 +23,7 @@ import { cn } from '@/lib/utils';
 const ZONE_ICONS: Record<ZoneType, typeof Gamepad2> = { pro: Gamepad2, ps5: Joystick, racing: CarFront };
 const DAYS = generateNextDays(14);
 const SLOTS = generateTimeSlots();
+const NEXT_SLOT = getNextAvailableSlot(DAYS, SLOTS);
 
 export function BookingWizard({ onBooked }: { onBooked?: () => void }) {
   const supabase = createClient();
@@ -23,8 +31,8 @@ export function BookingWizard({ onBooked }: { onBooked?: () => void }) {
   const { user } = useAuth();
 
   const [zone, setZone] = useState<ZoneType>('pro');
-  const [dayIndex, setDayIndex] = useState(0);
-  const [time, setTime] = useState(SLOTS[8] ?? '15:00');
+  const [dayIndex, setDayIndex] = useState(NEXT_SLOT.dayIndex);
+  const [time, setTime] = useState(NEXT_SLOT.time);
   const [durationMinutes, setDurationMinutes] = useState(BOOKING_DURATIONS.pro[0]!.minutes);
   const [stations, setStations] = useState<Station[]>([]);
   const [occupied, setOccupied] = useState<{ station_id: string; starts_at: string; ends_at: string }[]>([]);
